@@ -1,4 +1,8 @@
-"""Independent check, written from the manuscript text only (not the authors' code).
+"""A short independent solver. It is written from the definitions in the paper and
+shares no code with the scripts in certificates/. It checks that the three 33-ray
+sets of Appendix A are uncolorable, and that the 45-word list is uncolorable at
+twelve sample points of the circle. It uses floating-point arithmetic, so it is a
+cross-check and not a certificate.
 Coloring rules: orthogonal rays not both 1; every orthogonal triple in the set has exactly one 1."""
 import cmath, math, itertools, random
 

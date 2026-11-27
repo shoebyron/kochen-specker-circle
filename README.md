@@ -17,9 +17,11 @@ This does not change the general problem: the minimum size of a Kochen–Specker
 | Folder | What it holds |
 | --- | --- |
 | `paper/` | The paper, as PDF and LaTeX source. |
-| `certificates/` | Exact certificates and the scripts that replay them, exactly as archived. `certificates/SHA256SUMS` lists the files. |
-| `lean/` | The Lean 4 formalization, exactly as archived. `lean/README.md` explains each formal statement. |
-| `extra/` | `ks_independent.py`, a short solver written from the paper alone. It checks that the three 33-ray sets and the 45-word list are uncolorable. |
+| `certificates/` | Exact certificates and the scripts that replay them. `certificates/SHA256SUMS` lists the files. |
+| `lean/` | The Lean 4 formalization. `lean/README.md` explains each formal statement. |
+| `extra/` | `ks_independent.py`, a short solver written from the paper alone. It checks that the three 33-ray sets are uncolorable, and that the 45-word list is uncolorable at twelve sample points of the circle. It uses floating-point arithmetic, so it is a cross-check and not a certificate. |
+
+The certificate data, the scripts and the Lean sources are unchanged from the two original archives. Three README files and the checksum lists were corrected afterwards; see [Corrections](#corrections).
 
 ## Check the results
 
@@ -51,6 +53,21 @@ sh check.sh
 ```
 
 The project pins Lean 4.35.0 and its Mathlib revision. `lean/verified.txt` records the axiom reports. The main declarations should depend only on `propext`, `Classical.choice` and `Quot.sound`. A full build takes much longer than the certificate replay.
+
+`certificates/` also holds four Lean files that need only the Lean standard library, not this project: `inner/GenericCircle.lean` (the all-size graph proof in one file), `inner/ZetaWitnesses.lean`, `gaussian/GaussianChirality.lean` and `gaussian/ReplayLRAT.lean`. The README in each folder says how to run them.
+
+## Corrections
+
+The files in `certificates/` and `lean/` come from two archives that were generated together with the proofs. These documentation fixes were made on 26 November 2026. No certificate, script or Lean source was changed.
+
+- `lean/README.md` named a one-file proof, `SixKochenSpeckerCores.lean`, that does not exist. The file is `certificates/inner/GenericCircle.lean`.
+- `certificates/inner/README.md` now uses `python3` in its commands, and its last paragraph describes `GenericCircle.lean`.
+- `certificates/gaussian/README.md` now says which Python and Lean versions apply to that folder. Its scripts run on Python 3.8; the full sequence needs 3.10. Its LRAT replay is recorded with Lean 4.33.1, not 4.35.0.
+- `certificates/SHA256SUMS` now lists `START_HERE.md`. The three `SHA256SUMS` files have new entries for the two edited READMEs and no other change.
+
+One gap remains. `certificates/inner/GenericCircle-check.log` is empty, although a successful run of `GenericCircle.lean` prints six axiom reports. The log therefore records nothing. The same proof, split into modules, is in `inner/generic-full-lean.zip` and has a recorded log.
+
+The archived READMEs cite version 10 of Kernaghan's paper and give its open questions as Section 8. The paper here cites version 12, where they are Section 9.
 
 ## Credits and licenses
 

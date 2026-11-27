@@ -23,6 +23,6 @@ lake exe cache get
 sh check.sh
 ```
 
-The first two commands obtain public build dependencies. The last command checks the sources sequentially. It writes local build products into checked-modules. The SAT derivations are ordinary Lean proofs split into modules to control memory use. The full project takes more time to check than the small independent certificate replayers. The separate SixKochenSpeckerCores.lean file provides a one-file entry to the all-size finite graph proof. The full project includes its coordinate interpretation.
+The first two commands obtain public build dependencies. The last command checks the sources sequentially. It writes local build products into checked-modules. The SAT derivations are ordinary Lean proofs split into modules to control memory use. The full project takes more time to check than the small independent certificate replayers. The separate file GenericCircle.lean in the certificate archive (certificates/inner/) provides a one-file entry to the all-size finite graph proof. The full project includes its coordinate interpretation.
 
 The file verified.txt records the kernel's axiom reports. The main geometric declarations use only propext, Classical.choice and Quot.sound. No conjecture from the paper is imported as an axiom in those declarations.

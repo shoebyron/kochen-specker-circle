@@ -1,6 +1,6 @@
 # Complete classification of the smallest uncolorable subsets of the Gaussian pool
 
-Run `python3 replay.py` from this directory. Requirements are Python 3.8 or newer, a C compiler (`cc`, or set `CC` to its executable), and approximately 220 MB of free disk space. The command works offline. On success it prints the minimum and `LRAT proof verified.`
+Run `python3 replay.py` from this directory. Requirements are Python 3.8 or newer (the full command sequence in `../START_HERE.md` needs Python 3.10 or newer), a C compiler (`cc`, or set `CC` to its executable), and approximately 220 MB of free disk space. The command works offline. On success it prints the minimum and `LRAT proof verified.`
 
 ## Statement and conventions
 
@@ -25,7 +25,7 @@ The 45-ray witness has three images under coordinate permutations alone. Complex
 
 ## Lean replay of the Boolean refutation
 
-`ReplayLRAT.lean` parses the two inputs and calls `Std.Tactic.BVDecide.LRAT.check`; the Lean standard library provides its soundness theorem `Std.Tactic.BVDecide.LRAT.check_sound`. To compile and run with Lean 4.33.1 on a Unix system, decompress the certificate files into a working directory and run:
+`ReplayLRAT.lean` parses the two inputs and calls `Std.Tactic.BVDecide.LRAT.check`; the Lean standard library provides its soundness theorem `Std.Tactic.BVDecide.LRAT.check_sound`. Lean 4.33.1 is the version recorded for this replay. The Lean files in `../inner/` and the separate Lean project record Lean 4.35.0; a run of `ReplayLRAT.lean` with that version is not recorded. To compile and run with Lean 4.33.1 on a Unix system, decompress the certificate files into a working directory and run:
 
 ```
 gzip -dc clean45.cnf.gz > formula.cnf

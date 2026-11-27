@@ -13,8 +13,8 @@ The source problem appears in [Kernaghan, Table 5 and section 8, item 1](https:/
 Use Python 3.10 or newer, from this directory, without changing interpreter optimization flags.
 
 ```bash
-python check_zeta.py
-python check_invariants.py
+python3 check_zeta.py
+python3 check_invariants.py
 ```
 
 The first program reconstructs the exact geometry in Q(√2, √−3). It produces 145 rays, 414 edges and 54 bases. The active rays are the 117 that belong to at least one of these bases. Any coloring of an active subset extends to its inactive rays by assigning them zero. The IDs in `orbits33.txt` index the active rays from zero in the order specified by the program. For each candidate the checker searches all possible choices of a 1 in an unserved basis, ruling out incompatible choices by the edge constraints.
@@ -30,7 +30,7 @@ The checker verifies every clause of the compact input `zeta33.cnf` against thes
 This result also uses the companion certificate that classifies all 45-ray minima of the 127-ray pool at x = 1+i. In that pool exactly six minimum subsets form the orbit of the witness whose sorted IDs are recorded as `gaussian_witness` in the script. First verify that companion certificate, then run the following.
 
 ```bash
-python check_circle.py
+python3 check_circle.py
 ```
 
 Use the variable X on the circle, so its conjugate is 2/X. The letters are Laurent monomials. Dividing each nonzero word by its first nonzero component gives a generic projective key. A pair is generically orthogonal exactly when every coefficient of its Laurent-polynomial Hermitian product is zero. A nonzero Laurent polynomial has finitely many zeros on this circle. The same finite-exception argument applies to pairwise projective equality by taking the minors of a pair of words. Since the alphabet generates finitely many words, the generic graph occurs at all but finitely many parameters. The exact arithmetic test also identifies the generic graph with the one at (7+i)/5.
@@ -43,10 +43,12 @@ At exceptional parameters individual images may shrink, gain edges, or admit add
 
 ## All inclusion-minimal generic configurations
 
-A second proof removes the size cap and the dependency on the Gaussian certificate. Run `python check_generic_cores.py` to reconstruct the six cores from the symbolic Laurent graph and verify `generic.colors`. An arbitrary generic subset is uncolorable exactly when it contains at least one of the six cores. Therefore every fixed list of words that gives an uncolorable image at every point of the circle contains a complete core modulo projective word equivalence. The same statement also identifies all inclusion-minimal universal lists.
+A second proof removes the size cap and the dependency on the Gaussian certificate. Run `python3 check_generic_cores.py` to reconstruct the six cores from the symbolic Laurent graph and verify `generic.colors`. An arbitrary generic subset is uncolorable exactly when it contains at least one of the six cores. Therefore every fixed list of words that gives an uncolorable image at every point of the circle contains a complete core modulo projective word equivalence. The same statement also identifies all inclusion-minimal universal lists.
 
 For a set S avoiding all six cores, its omitted rays must meet every core. They therefore contain an inclusion-minimal transversal, meaning a smallest-by-inclusion set meeting all six. To enumerate them, start with the empty set and add one core at a time. Retain each old transversal that meets the new core and extend each other one by every possible single ray of the new core. Delete supersets. This retains all inclusion-minimal transversals by induction. The final family has nine singletons and 768 pairs. The checker verifies one coloring of the entire complement per transversal, using both orthogonal pairs and bases. Any subset S of that complement inherits the coloring.
 
 The count also has a geometric explanation in terms of a six-cycle. Number the cores 0 through 5 in the order returned by the checker. Record the set of cores missed by each particular ray. Nine rays miss none and 88 miss all six. For each vertex of the cycle four rays miss only that core, and for each edge four rays miss exactly its two endpoint cores. The cycle edges are {0,1}, {0,2}, {1,5}, {2,4}, {3,4}, {3,5}. Two informative rays together meet every core exactly when their missed sets are disjoint. A pairwise intersecting family of vertices and edges of a triangle-free graph has a common vertex. Consequently a transversal without one of the nine common rays must contain a disjoint pair of missed sets. There are 15 vertex–vertex choices, 24 nonincident vertex–edge choices and nine disjoint edge–edge choices. Four rays represent each entry, giving 48 × 16 = 768 pairs.
 
 `generic-full-lean.zip` checks the generic all-size result in Lean 4.35.0 with the standard library. Unzip into a new directory, then run `sh verify.sh` with `lean` on the path. `KSCircle.classify_symbolic_graph` uses the graph computed from symbolic word orthogonalities. `KSCircle.chart_complete` checks that all 342 nonzero words lie in the 145-ray chart. `KSCircle.orthGeometry` compares the graph with the coefficientwise Laurent inner product and tests projective distinction from the three minors. The kernel also checks that the six core sets are pairwise incomparable. The specialization argument to concrete complex parameters is given above.
+
+`GenericCircle.lean` is the same proof in one file. It joins the 65 modules of `generic-full-lean.zip` in order, without their import lines. The only other change to the code is that the 26 helper lemmas named `checked` become `checked0` to `checked25`. Run `lean GenericCircle.lean` with the same Lean version. The file contains six `#print axioms` commands, so a successful run prints six axiom reports. `GenericCircle-check.log` is empty and does not record that output. Reports for five of the six declarations are recorded in `check.log` inside `generic-full-lean.zip` and `generic-graph-lean.zip`.
