@@ -1,0 +1,4 @@
+Verified 10 uncolorable 33-ray sets in symmetry orbits of sizes 2, 2, 6.
+Validated 17147 CNF clauses, including colorings for 15017 cuts.
+Checked 18427 reverse-unit-propagation steps ending in the empty clause.
+Verified exact minimum 33 and all 10 minimizers of this specific 145-ray pool.

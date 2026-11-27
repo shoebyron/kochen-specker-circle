@@ -1,0 +1,4 @@
+145 generic projective rays, 378 orthogonal pairs, 34 triples; exact at x=(7+i)/5.
+Specializing at x=1+i gives 109 one-element fibers and 18 two-element fibers.
+Each ray of all six Gaussian minimizers has exactly one generic lift.
+Exactly six lifted configurations, all uncolorable already in the symbolic graph.

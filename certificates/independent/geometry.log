@@ -1,0 +1,16 @@
+gaussian: 127 projective rays, 477 pairs, 63 bases.
+Verified 5688 rows in clean44.color from the reconstructed indexing.
+Verified 5698 rows in clean45.color from the reconstructed indexing.
+Witness has orbit size 6, 98 edges and 22 bases.
+inner: 145 projective rays, 414 pairs, 54 bases.
+Verified 15017 rows in zeta33.colors from the reconstructed indexing.
+Witness has orbit size 6, 72 edges and 16 bases.
+Squared transition overlap 1/2+sqrt(2)/3 occurs 0 times.
+Witness has orbit size 2, 72 edges and 16 bases.
+Squared transition overlap 1/2+sqrt(2)/3 occurs 12 times.
+Witness has orbit size 2, 78 edges and 14 bases.
+Squared transition overlap 1/2+sqrt(2)/3 occurs 0 times.
+Exactly two pairwise graph types among the three representatives.
+All word equalities and orthogonalities at (7+i)/5 exactly match the symbolic model t*=2/t.
+At x=(7+i)/5, all 378 edges specialize and the 145-to-127 map is well-defined on every word.
+Fiber counts {1: 109, 2: 18}; all six witnesses lift uniquely and are uncolorable.

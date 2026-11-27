@@ -1,0 +1,8 @@
+Exact Gaussian geometry: 127 rays, 477 perpendicular pairs, 63 orthogonal triples.
+Verified 5698 colorings, 48 automorphisms and 272070 distinct hitting clauses.
+Verified all 277926 clauses on 962 variables, selection bound 45 and six exclusions.
+45-ray upper witness verified uncolorable in 94 exhaustive search nodes.
+LRAT proof verified.
+Of the 8 transition-probability automorphisms, none conjugates all triple products.
+The 45-ray witness is not unitarily equivalent to its complex conjugate.
+Gaussian pool: minimum 45, exactly 6 minimizers, in two unitary classes exchanged by conjugation.

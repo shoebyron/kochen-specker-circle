@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Minimal Kochen-Specker obstructions on a circle of coordinate alphabets: certificates and formal proofs"
+type: software
+authors:
+  - name: "Excession"
+    website: "https://exsn.org"
+repository-code: "https://github.com/shoebyron/kochen-specker-circle"
+url: "https://exsn.org"
+license: MIT
+keywords:
+  - Kochen-Specker theorem
+  - quantum contextuality
+  - SAT certificate
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "Minimal Kochen-Specker obstructions on a circle of coordinate alphabets"
+  authors:
+    - name: "Excession"
+  year: 2026
+  month: 11
+  url: "https://github.com/shoebyron/kochen-specker-circle"

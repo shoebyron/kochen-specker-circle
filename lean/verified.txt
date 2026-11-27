@@ -1,0 +1,25 @@
+Aggregate Lean 4.35.0 import and axiom audit
+
+'GenericCircle.universal_word_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenericCircle.minimal_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenericCircle.catalog_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSCircle.classify_symbolic_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.exact_projective_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zeta.every_index_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaPadding.geometric_finset_minimum_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaPadding.geometric_finset_minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianPool.gaussian_vectors_le_thirty_colorable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianPool.gaussian_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaussian45Chirality.ComplexModel.noUnitaryToConjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Additional result
+'GenericCircle.minimal_universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenericCircle.universal_word_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GenericCircle.universal_iff_one_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exact minimizer table
+'ZetaPadding.geometric_minimum_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaPadding.geometric_minimizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZetaPadding.ten_distinct_patterns' does not depend on any axioms
+
+The stand-alone symbolic graph project also passed a clean source replay on stock Lean 4.35.0.

@@ -1,0 +1,4 @@
+Exact Gaussian geometry: 127 rays, 477 perpendicular pairs, 63 orthogonal triples.
+Verified 5698 coloring certificates, 48 checked automorphisms and 272070 distinct hitting clauses.
+Verified all 277926 input clauses on 962 variables; selector budget = 45 with 6 witness exclusions.
+Verified 45 upper witness is uncolorable in 94 exhaustive search nodes.

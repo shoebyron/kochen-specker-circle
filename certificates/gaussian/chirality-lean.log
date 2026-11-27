@@ -1,0 +1,2 @@
+'Gaussian45Chirality.noConjugatingMap' depends on axioms: [propext, Quot.sound]
+'Gaussian45Chirality.witnessUncolorable' depends on axioms: [propext, Quot.sound]
